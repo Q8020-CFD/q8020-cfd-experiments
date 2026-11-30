@@ -17,7 +17,7 @@ Data: `../../latest_pkgs/2026-11-11/_ea180c7c` (fvm `ef7f0a8b`, qiskit 2.6.2, HH
 | fig11_circuit_complexity | 11 | `circ_depth/gates/qubits_transpile`, one trial per shot count |
 | fig12_condition_number | 12 | `condition_number`, one trial per shot count |
 | fig04_nozzle_geometry | 4 | analytic S(x) = 1.398 + 0.347 tanh(0.8x - 4), x in [0, 10], plotted vs x/L; large fonts (reviewer comment). No run data. |
-| fig11b_circuit_complexity_mean_std | (new) | same quantities as Fig 11 but mean +- population std over the 10 trials, same statistics as Fig 10; exact case drawn as a dashed line (1 run, no band) |
+| fig11b_circuit_complexity_mean_std | (new) | same quantities as Fig 11 but mean +- population std over the 10 trials, same statistics as Fig 10; exact case drawn as a dashed line (1 run, no band). Mean and band edges are rounded to whole numbers (qubits, depth, gates). Depth/gates axes are in units of 1e6 |
 | fig12b_condition_number_mean_std | (new) | same as Fig 12 but mean +- std over the 10 trials, linear y axis. Std bands dip below zero (as in Fig 10's execution-time panel); the quantities are positive |
 
 ## How exact is the recipe? (all verified against the 2025-11-11 data the paper used)
@@ -52,3 +52,9 @@ Each choice was tested by recomputing the paper's plotted values from `results/f
 - Paper text says Fig 7 is the error of the "conservative variables"; the figure is actually (rho,u,p). Text/figure mismatch in the paper.
 - Paper text says "2% relative error at 100k shots" (Fig 7 shows ~0.2%).
 - Fig 10's caption says "Bands indicate min/max" but the figure is mean +- std.
+
+## Style (reviewer comments, 2026-11-30)
+- Fonts: 14 pt ticks, 16 pt axis labels and titles, 13 pt legends, 18 pt figure titles (global `rcParams` at the top of the script). Legends are inside the axes in empty regions (semi-transparent frame, 11.5-13 pt) for Figs 5, 6, 8, 9, 12, 12b; the shared legend of the three-panel Figs 10, 11, 11b sits below the panels.
+- Shot counts in legends/labels use 0.5k, 1k, 5k, 10k, 50k, 100k, 150k (Figs 6, 9, 10, 11, 11b, 12, 12b). Axes of Figs 7 and 8 keep numeric shot counts.
+- The exact-case legend entry reads "exact statevector" (the "1 run" wording was removed).
+- Depth and gate counts in Figs 11/11b are plotted in units of 1e6 (axis label says so) to avoid the offset text colliding with the panel title.

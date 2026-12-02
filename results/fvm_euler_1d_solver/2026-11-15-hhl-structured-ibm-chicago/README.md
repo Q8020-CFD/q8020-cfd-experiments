@@ -78,6 +78,8 @@ where signal survives.
 | `isa.qpy` | the four executed ISA circuits [main, ctrl, cal0, cal1] (Git LFS) |
 | `counts.json` | raw counts of the four PUBs |
 | `analysis.json` | `ibm_analyze.py --job dbt1dqreq3sc73ev92sg --n-null 500` output |
+| `calibration/submit.json` | device calibration in effect at job creation, 2026-11-15T20:32:43Z (backfilled, see below) |
+| `calibration/run.json` | device calibration in effect at run start, 2026-11-15T20:32:46Z (backfilled, see below) |
 
 Re-score offline:
 `ibm_analyze.py prep.json --counts counts.json`
@@ -92,3 +94,23 @@ block's L meets the next block's L^dag. At nelem 5 all-to-all that is about
 So about 1 to 2 % of the executed CZ count comes from that cross-block
 cancellation, by the generic transpiler and not by the rewrite. See
 `../2026-11-17-hhl-structured-rewrite-from-lugo/` for the per-block counts.
+
+## Note added 2026-12-02: calibration backfilled
+
+This run predates `ibm_capture.py`, so no calibration snapshot was taken
+at the time and `prep.json` has an empty `calibration_utc`. On
+2026-12-02T22:29Z the two files under `calibration/` were fetched from IBM's
+calibration history with `calibration_snapshot(backend, when)` from
+`aux/fvm_euler_1d_nozzle/hhl-structured-rewrite-2026-11/ibm_capture.py`
+(aux `c342f9a3`, fvm repo venv, qiskit-ibm-runtime 0.50.0). The `when`
+values are the job's `created` and `running` timestamps from
+`job.metrics()`.
+
+- Both moments fall in one calibration, last updated
+  2026-11-15T19:46:39Z (14:46:39 -05:00), 46 min before submit. The two
+  files are identical apart from `captured_at` and `calibration_for`.
+- Cross-check: the median T1 and T2 over the 14 physical qubits in the
+  snapshot, 159.32 us and 176.32 us, match `prep.json`'s submit-time
+  `t1_median_us` and `t2_median_us` exactly.
+- The format matches the 2026-11-17 captures. Unlike those, this folder has
+  no `job.json`, `code/` or per-PUB `pubs/` metautil cases.

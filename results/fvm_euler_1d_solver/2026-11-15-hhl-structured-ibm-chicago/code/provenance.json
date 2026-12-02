@@ -1,0 +1,69 @@
+{
+ "captured_utc": "2026-12-02T22:37:53.896918Z",
+ "note": "reconstructed 2026-12-02, not captured at submit time; see reconstruction",
+ "aux": {
+  "path": "/Users/agallojr/proj/src/q8020/q8020-cfd-experiments/aux",
+  "remote": "https://github.com/Q8020-CFD/q8020-cfd-experiments-aux.git",
+  "commit": "28850e1466a41439378b0b30b851d209547d42fc",
+  "dirty": true,
+  "untracked": [
+   "README.md",
+   "aqc_tradeoff.py",
+   "hhl_raw_depth.py",
+   "ibm_analyze.py",
+   "ibm_submit.py",
+   "run_test.py",
+   "structured_rewrite.py"
+  ],
+  "patch": "aux.patch",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "reconstruction": {
+  "run_base_commit": "28850e1466a41439378b0b30b851d209547d42fc",
+  "modules_from_commit": "ad0df19f8e49e05426ba37019bb03b47506a80e2",
+  "modules_from_committed": "2026-11-16T22:38:11-05:00",
+  "why": "at submit, 2026-11-15T20:32:43Z, the run used aux 28850e14 plus the then-uncommitted hhl-structured-rewrite-2026-11/; that folder was first committed in ad0df19f. lugo-qpy-rewrite-2026-11/ is unchanged between 28850e14 and ad0df19f. ibm_submit.py and ibm_analyze.py are unchanged from ad0df19f to aux HEAD; structured_rewrite.py changed later (0f553f35, 12ee673b), and code/ holds the ad0df19f copy",
+  "verified": [
+   "ibm_analyze.py at ad0df19f on prep.json + counts.json, --n-null 500, reproduces analysis.json byte for byte",
+   "ibm_submit.reference() at ad0df19f on orig_qpy reproduces prep.json reference exactly (exercises structured_rewrite.walk)",
+   "ibm_submit.py at ad0df19f writes exactly the key set of prep.json"
+  ],
+  "not_verified": [
+   "the AQC rewrite path of structured_rewrite.py (aqc_factory, --aqc 62,64,68,72): its output qpy under ~/q8020/hhl-ibm-prep is gone, and a rebuild was not run"
+  ]
+ },
+ "experiments": {
+  "path": "/Users/agallojr/proj/src/q8020/q8020-cfd-experiments",
+  "remote": "https://github.com/Q8020-CFD/q8020-cfd-experiments.git",
+  "commit": "110a2816a4440a2b39cdcd5369e94935d529e50c",
+  "dirty": true
+ },
+ "metautil": {
+  "path": "/Users/agallojr/proj/src/q8020/q8020-cfd-metautil",
+  "remote": "https://github.com/Q8020-CFD/q8020-cfd-metautil.git",
+  "commit": "2380796f056d0696e2056fa978a63fabd5e8511f",
+  "dirty": false
+ },
+ "backend_utils": {
+  "path": "/Users/agallojr/proj/src/q8020/q8020-backend-utils",
+  "remote": "https://github.com/Q8020-CFD/q8020-backend-utils.git",
+  "commit": "b85bfec7db04d0f7ed35a1cb799505f7991de67f",
+  "dirty": true
+ },
+ "modules": {
+  "fvm_euler_1d_nozzle/hhl-structured-rewrite-2026-11/ibm_submit.py": "2a380d4e969ab089b23e7f8bf9ddfed4b7ca1ad2953b15bdf032337d74c9c9b4",
+  "fvm_euler_1d_nozzle/hhl-structured-rewrite-2026-11/structured_rewrite.py": "41093d9e31927b2c02c19a8bc2ccb2281e3543eeee6e427412ffb18f5a2f67a1",
+  "fvm_euler_1d_nozzle/hhl-structured-rewrite-2026-11/ibm_analyze.py": "bd4a5c386547a41b0e79fd9f77a1e1a448427760ec115441ccd32cd8fd9993ea",
+  "fvm_euler_1d_nozzle/lugo-qpy-rewrite-2026-11/qpy_rewrite.py": "9a6f0229c78b91c808da98b8e85b3f7a64313e510d83dac2828dc1d806dd832f",
+  "fvm_euler_1d_nozzle/lugo-qpy-rewrite-2026-11/run_step0.py": "b06cdad574b19563de5c49d7e43b59daf607d118bdaf071275a8d97e1d80879d"
+ },
+ "python": "3.12.10",
+ "interpreter": "/Users/agallojr/proj/src/q8020/fvm_euler_1d_solver/.venv/bin/python",
+ "packages": {
+  "qiskit": "2.6.0",
+  "qiskit-aer": "0.17.2",
+  "qiskit-ibm-runtime": "0.50.0",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0"
+ }
+}

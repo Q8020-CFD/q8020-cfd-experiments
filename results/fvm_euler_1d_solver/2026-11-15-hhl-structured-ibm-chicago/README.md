@@ -80,6 +80,9 @@ where signal survives.
 | `analysis.json` | `ibm_analyze.py --job dbt1dqreq3sc73ev92sg --n-null 500` output |
 | `calibration/submit.json` | device calibration in effect at job creation, 2026-11-15T20:32:43Z (backfilled, see below) |
 | `calibration/run.json` | device calibration in effect at run start, 2026-11-15T20:32:46Z (backfilled, see below) |
+| `job.json` | job status, tags, timestamps and usage from IBM (backfilled, see below) |
+| `code/` | the modules as run, reconstructed from aux `ad0df19f`, with `provenance.json` (backfilled, see below) |
+| `pubs/<name>/` | one metautil case per PUB (backfilled, see below) |
 
 Re-score offline:
 `ibm_analyze.py prep.json --counts counts.json`
@@ -112,5 +115,40 @@ values are the job's `created` and `running` timestamps from
 - Cross-check: the median T1 and T2 over the 14 physical qubits in the
   snapshot, 159.32 us and 176.32 us, match `prep.json`'s submit-time
   `t1_median_us` and `t2_median_us` exactly.
-- The format matches the 2026-11-17 captures. Unlike those, this folder has
-  no `job.json`, `code/` or per-PUB `pubs/` metautil cases.
+- The format matches the 2026-11-17 captures.
+
+## Note added 2026-12-02: job record, code and metautil cases backfilled
+
+`job.json`, `code/` and `pubs/` were added after the fact, in the formats
+`ibm_capture.py` writes for the 2026-11-17 captures.
+
+- `job.json`: status, tags and `job.metrics()` (timestamps, usage) fetched
+  from IBM on 2026-12-02. Running 2026-11-15T20:32:46.24Z to
+  2026-11-15T20:47:10.76Z is 864.5 s, against the 859 s wall in the table
+  above; 774 s QPU charge time agrees.
+- `code/`: **a reconstruction, not a submit-time snapshot.** The run used aux
+  `28850e14` plus the then-uncommitted `hhl-structured-rewrite-2026-11/`,
+  first committed in aux `ad0df19f` (2026-11-17T03:38Z, about 31 h after
+  submit). `code/` holds `ibm_submit.py`, `structured_rewrite.py` and
+  `ibm_analyze.py` from `ad0df19f`, and `qpy_rewrite.py` and `run_step0.py`
+  from `lugo-qpy-rewrite-2026-11/` (unchanged between `28850e14` and
+  `ad0df19f`). `code/provenance.json` says so under `reconstruction`.
+  Checks against this run's own outputs:
+  - `ibm_analyze.py` at `ad0df19f` on `prep.json` and `counts.json`
+    (`--n-null 500`) reproduces `analysis.json` byte for byte;
+  - `ibm_submit.reference()` at `ad0df19f` on `orig_qpy` reproduces the
+    `reference` in `prep.json` exactly (this also runs
+    `structured_rewrite.walk`);
+  - `ibm_submit.py` at `ad0df19f` writes exactly the key set of `prep.json`.
+  Not checked: the AQC path of `structured_rewrite.py` (`--aqc
+  62,64,68,72`). Its output qpy under `~/q8020/hhl-ibm-prep/` is gone, and
+  rebuilding it was not run.
+- `pubs/`: one metautil case per PUB (main, cal0, cal1, ctrl) by
+  `ibm_capture.write_cases()`, aux `c342f9a3`, with the backend fragment cut
+  to each PUB's qubits from `calibration/run.json`. This older `prep.json`
+  lacks `label`, `submitted_from`, `interpreter`, `entry_point` and
+  `algorithm`; they were supplied in memory from this README (label
+  `hhl-structured`, `macos-laptop` / `MH-DT9TLJQR2V`, fvm repo venv,
+  `ibm_submit.py`, `hhl`), and `prep.json` itself is unchanged. The results
+  fragments carry shots and distinct outcomes only; the scores are in
+  `analysis.json`.
